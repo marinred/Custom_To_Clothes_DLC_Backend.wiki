@@ -33,7 +33,7 @@ no such table 에러 시 해당 명령어로 해결을 하고 있었다.
 
 # 📄 UserModel 커스텀 진행 중 Login 오류
 
-자바스크립트 연동 도중 Login이 안되는 오류가 났었다.
+자바스크립트 연동 도중 Login이 안되는 오류가 났었다.<br><br>
 ![Untitled (8)](https://user-images.githubusercontent.com/113073174/204427876-e41abc6e-9f55-49b5-8670-2dddf7edc518.png)
 
 위와 같은 사진처럼 email로 로그인을 해야 하는데, Frontend 내에서 계속 에러가 나고 있었다.
