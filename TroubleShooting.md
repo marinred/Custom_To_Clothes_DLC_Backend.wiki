@@ -86,5 +86,80 @@ script 순서 변경 후 console창
 ![](https://velog.velcdn.com/images/marinred/post/84c4804d-fb04-4b58-ae48-9fcc20e9c311/image.png)
 
 
-jquery js를 최상단에 올려주면 에러가 발생하지 않고 찍어주는 로그만 나오는 것을 볼 수 있었다.
+jquery js를 최상단에 올려주면 에러가 발생하지 않고 찍어주는 로그만 나오는 것을 볼 수 있었다.<br>
+
+<br>
+# 📄 TypeError : ‘type’ object is not iterable 에러
+<br><br>
+
+## 장바구니 기능 구현 중
+
+python [views.py](http://views.py) 에서 order목록의 데이터를 가져와야하는데 오류가 발생했다. 
+
+```python
+order = Order.objects.get(user=request.user)
+```
+
+## 원인
+
+정보를 하나만 가져오기 위해서는 objects.get을 쓰면 되지만 여러개를 가져오게 하기 위해서는 filter를 사용해줘야 한다.
+
+## 해결 방안
+
+```python
+order = Order.objects.filter(user=request.user)
+```
+
+get대신에 filter쓰면 끝.
+
+권한 미지정에 따른 오류 에러 <br><br>
+
+## 📄 백엔드 데이터를 프론트엔드 데이터로 가져오는 과정에서의 트러블슈팅
+
+계속 권한이 없다는 오류가 발생했다. 분명히 헤더에 권한을 부여했는데 안됐다.
+
+```python
+const backend_base_url = "http://127.0.0.1:8000"
+window.onload= () => {
+  OrderList()
+}
+
+async function OrderList(){
+    const response = await fetch(`http://127.0.0.1:8000/order/cart/`, {
+        method: 'GET',
+        headers:{
+          "Authorization": "user_id"
+        }
+    })
+    console.log(response)
+    const data = await response.json();
+    console.log(data)
+}
+```
+
+## 원인
+
+Autorization에 user_id를 적어줬다. 
+
+## 해결 방안
+
+```python
+const backend_base_url = "http://127.0.0.1:8000"
+window.onload= () => {
+  OrderList()
+}
+
+async function OrderList(){
+    const response = await fetch(`http://127.0.0.1:8000/order/cart/`, {
+        method: 'GET',
+        headers:{
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjY5NzIwMzA5LCJpYXQiOjE2NjkzNjAzMDksImp0aSI6ImUwZTY3YzMzMWQxNjRjMzA4M2Q4YmE4ZTYwOGYxZGFmIiwidXNlcl9pZCI6MSwidXNlcm5hbWUiOiJhZG1pbiJ9.8htiU9mp8ZH5JUqC4-GSAEG6EAaAm1OviUV8lkC2rZw"
+        }
+    })
+    console.log(response)
+    const data = await response.json();
+    console.log(data)
+```
+
+user id 대신에 해싱된 Bearer + access 토큰 를 적어줌으로써 해결!
 
