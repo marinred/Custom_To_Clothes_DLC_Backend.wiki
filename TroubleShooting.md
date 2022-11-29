@@ -1,0 +1,63 @@
+# ⚠️ 트러블 슈팅
+
+## 📄 django.db.utils.OperationalError: no such table: users_user 에러
+
+### Social Login 기능 구현 중<br>
+python manage.py createsuperuser 과정에서<br>
+$ django.db.utils.OperationalError: no such table: users_user가 발생했다.<br>
+
+```
+Traceback (most recent call last):
+  File "C:\Users\donggeunim\Desktop\Sparta_BootCamp\Custom_to_Clothes_DLC\venv\lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\donggeunim\Desktop\Sparta_BootCamp\Custom_to_Clothes_DLC\venv\lib\site-packages\django\db\backends\sqlite3\base.py", line 357, in execute
+    return Database.Cursor.execute(self, query, params)
+sqlite3.OperationalError: no such table: user_user
+```
+
+해당 오류가 sqlite3 DB 내에 존재하지 않아서 발생 한 것이다.
+## 해결 방안 (1)
+
+1. migration 생성 `python manage.py makemigrations`
+2. migrate 수행 `python manage.py migrate`
+
+위와 같은 방안으로는 해결이 되지 않았다.
+
+## 해결 방안 (2)
+
+`python manage.py migrate --run-syncdb`
+
+해당 명령어로 수행하니 createsuperuser가 실행되는 것을 확인 할 수 있었다!!
+
+no such table 에러 시 해당 명령어로 해결을 하고 있었다.
+
+# 📄 UserModel 커스텀 진행 중 Login 오류
+
+자바스크립트 연동 도중 Login이 안되는 오류가 났었다.
+![Untitled (8)](https://user-images.githubusercontent.com/113073174/204427876-e41abc6e-9f55-49b5-8670-2dddf7edc518.png)
+
+위와 같은 사진처럼 email로 로그인을 해야 하는데, Frontend 내에서 계속 에러가 나고 있었다.
+
+계속 왜 Front에서 오류가 날까 코드에서 내가 문제가 있었나 싶었는데
+
+포스트맨에서 로그인 기능을 찍어보니 username은 필수항목이라고 나왔었다!!
+
+![image](https://user-images.githubusercontent.com/113073174/204427810-45638430-29ef-4ba2-a487-fd554194f32c.png)
+
+
+
+```bash
+USERNAME_FIELD = 'username' # username_field를 email로 변경
+    REQUIRED_FIELDS = ['email']
+```
+
+해당과 같이 USERNAME_FIELD에서 문제가 있었다.
+
+## 해결 방법
+
+```bash
+USERNAME_FIELD = 'email' # username_field를 email로 변경
+    REQUIRED_FIELDS = []
+```
+
+해당과 같이 진행하니, 토큰 값도 나오고 로그인도 잘되는 결과가 나왔다!!
