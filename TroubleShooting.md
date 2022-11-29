@@ -61,3 +61,30 @@ USERNAME_FIELD = 'email' # username_field를 email로 변경
 ```
 
 해당과 같이 진행하니, 토큰 값도 나오고 로그인도 잘되는 결과가 나왔다!!
+
+# 📄 Javascript console에 오류 log 뜨는 문제
+
+![](https://velog.velcdn.com/images/marinred/post/070d619d-9a01-449b-933d-214ec34280d6/image.png)
+
+
+Frontend 연동 중 console에 Uncaught TypeError: Cannot read properties of undefined(reading ‘fn’) 가 찍혀서 나왔다. 
+
+나타난 오류메시지를 검색한 결과, 이 문제가 발생한 핵심적인 이유는 부트스트랩 스크립트는 **JQuery** 스크립트가 먼저 로드되어 있어야만 정상적으로 실행되는데, 내 HTML 파일에서는 JQuery 스크립트가 가장 마지막에 로드가 되어서 오류가 발생하였다것을 알 수 있었다.
+
+script 순서 변경 전
+
+![](https://velog.velcdn.com/images/marinred/post/233a5bfe-866a-4cdc-9c20-d8d7c961b874/image.png)
+
+
+script 순서 변경 후
+
+![](https://velog.velcdn.com/images/marinred/post/a7a6a518-95a7-49b2-92aa-d7fcb888fcd8/image.png)
+
+
+script 순서 변경 후 console창
+
+![](https://velog.velcdn.com/images/marinred/post/84c4804d-fb04-4b58-ae48-9fcc20e9c311/image.png)
+
+
+jquery js를 최상단에 올려주면 에러가 발생하지 않고 찍어주는 로그만 나오는 것을 볼 수 있었다.
+
